@@ -2,6 +2,14 @@
 
 All notable changes to Smart Parks Protect Go. The format follows Keep a Changelog; versions are git tags. Each entry names the Protect commit the release decodes with.
 
+## Unreleased
+
+### Changed
+
+- **Protect pinned at 51c6f98** (Protect's `main` of 2026-12-11, decisions up to D478). A card of a station on the firmware's LP0 version 6 is read: such a station writes `"version": 6` in its `lp0` object, and every one of its frames was refused as a version Protect does not read (Protect's D478; Tim, 2026-12-11, with a file of a ThinkNode M5 station). Version 7 is the next one refused by name. With the pin the OpenTelemetry family moves to 1.45.2.
+- **pyasn1 0.6.5** for the dependency audit, which failed on four CVEs in 0.6.4 since late November.
+- **Frontend and shell packages updated within their ranges** (`npm audit fix`, lock files only) for the same audit, which the Python finding had kept from running: `react-router` 8.5.4 (two high advisories in 8.0.0 to 8.5.0) and `cross-spawn` 7.1.2 (critical on Windows, a development dependency through `eslint` and `electron-builder`).
+
 ## v0.18.0, 2026-10-28
 
 ### Added

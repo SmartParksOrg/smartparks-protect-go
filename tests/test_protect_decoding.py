@@ -117,6 +117,32 @@ def test_a_frame_is_opened_and_read_through_protects_shared_decode_path():
         firmware_version=None,
     )
     assert records.stored and len(records.positions) == 3
+    # a station on the firmware's LP0 version 6 stores the same frame (Protect's D478); the
+    # version after it is refused by name until Protect has read its contract
+    six = unwrap_station_frame(
+        phy,
+        CREDENTIALS,
+        device_name="SP100001",
+        device_eui="0016C001F0100001",
+        source_eui="0016C001F0100001",
+        lp0_version=6,
+        last_f_cnt=None,
+    )
+    assert (six.f_port, six.f_cnt) == (29, 7)
+    try:
+        unwrap_station_frame(
+            phy,
+            CREDENTIALS,
+            device_name="SP100001",
+            device_eui=None,
+            source_eui=None,
+            lp0_version=7,
+            last_f_cnt=None,
+        )
+    except FrameRefused as refused:
+        assert "version 7" in refused.message
+    else:
+        raise AssertionError("a frame of an unread LP0 version was opened")
     try:
         unwrap_station_frame(
             phy,
