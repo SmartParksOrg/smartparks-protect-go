@@ -20,7 +20,7 @@ dependencies = [
 protect-go = "protect_go.main:run"
 
 [tool.uv.sources]
-smartparks-protect-shared = { git = "https://github.com/SmartParksOrg/smartparks-protect", subdirectory = "shared", rev = "d2d356ae70edea1c20f1edf94f24e679a96c6954" }
+smartparks-protect-shared = { git = "https://github.com/SmartParksOrg/smartparks-protect", subdirectory = "shared", rev = "51c6f981ee0447c27deaa20434808be72daf88f0" }
 
 [dependency-groups]
 dev = [
