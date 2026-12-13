@@ -2,7 +2,9 @@
 
 All notable changes to Smart Parks Protect Go. The format follows Keep a Changelog; versions are git tags. Each entry names the Protect commit the release decodes with.
 
-## Unreleased
+## v0.19.1, 2026-12-13
+
+The first release with what v0.19.0 holds: v0.19.0 was tagged the same day, but its macOS installer did not build, so it never went out.
 
 ### Fixed
 
