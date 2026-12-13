@@ -4,8 +4,14 @@ All notable changes to Smart Parks Protect Go. The format follows Keep a Changel
 
 ## Unreleased
 
+### Fixed
+
+- **A record a tracker stored without a time is left out** (decision D36, Protect's D481; Tim's first ThinkNode M5 file, 2026-12-13, where one status record stood at 1970 in Protect). A device that stored a record before it knew the time wrote zero as its store time; the record read as 1970-01-01, where it stretched every chart and the tracker's period. The app now leaves out every decoded record dated before 2000, with the floor Protect's decoder uses (`EARLIEST_RECORD_TIME` of the shared package), so a file reads here as on the server. The frame stays decoded and says how many records were left out.
+
 ### Changed
 
+- **Protect pinned at d22399a** (Protect's `main` of 2026-12-13, decisions up to D481). The shared package gained the floor above (`DecodedRecords.drop_before`); nothing else the app imports moved.
+- **A file of a ThinkNode M5 station reads as an SD card's file does.** The M5 has no card: its Manage page saves the stored frames as one `STATIONEUI_unixseconds.jsonl` file, which is dropped on the Files page or picked with its folder. The user page says so, and the upload's word for a station the project does not know no longer names the RangerEdge alone.
 - **Protect pinned at 51c6f98** (Protect's `main` of 2026-12-11, decisions up to D478). A card of a station on the firmware's LP0 version 6 is read: such a station writes `"version": 6` in its `lp0` object, and every one of its frames was refused as a version Protect does not read (Protect's D478; Tim, 2026-12-11, with a file of a ThinkNode M5 station). Version 7 is the next one refused by name. With the pin the OpenTelemetry family moves to 1.45.2.
 - **pyasn1 0.6.5** for the dependency audit, which failed on four CVEs in 0.6.4 since late November.
 - **Frontend and shell packages updated within their ranges** (`npm audit fix`, lock files only) for the same audit, which the Python finding had kept from running: `react-router` 8.5.4 (two high advisories in 8.0.0 to 8.5.0) and `cross-spawn` 7.1.2 (critical on Windows, a development dependency through `eslint` and `electron-builder`).

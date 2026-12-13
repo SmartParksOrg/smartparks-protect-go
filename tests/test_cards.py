@@ -230,6 +230,35 @@ def test_loose_files_with_their_folders_read_as_a_card(tmp_path):
     ).is_file()
 
 
+def test_a_record_stored_without_a_time_is_left_out(tmp_path):
+    """Decision D36, Protect's D481: a device that stored a record before it knew the time wrote
+    zero as its store time (Tim's first ThinkNode M5 file, 2026-12-13). The record is left out
+    with Protect's own floor, the one with a time is kept, and the frame says how many went.
+    The file is a single one without a folder and of LP0 version 6, as the M5's Manage page
+    saves it. The status payload is the wiki's port 4 example, as Protect's fixtures keep it."""
+    store = CardStore(tmp_path)
+    status = bytes.fromhex("04" + "f40e0400a00095007f7f721444550000")
+    timed = status + (1701339971).to_bytes(4, "little")
+    untimed = status + (0).to_bytes(4, "little")
+    phy = build_uplink(CREDENTIALS, 4, 29, untimed + timed)
+    text = line(
+        phy,
+        lp0={"version": 6, "source_eui": "0016C001F0100001", "session": 1, "window": 1, "slot": 1},
+    )
+    card = store.import_card(
+        f"{STATION}_1797158779.jsonl",
+        [(f"{STATION}_1797158779.jsonl", (text + "\n").encode())],
+        BUNDLE,
+        now=datetime(2026, 12, 13, tzinfo=UTC),
+    )
+    assert card["decoded"] == 1 and card["measurements"] > 0
+    with store._connect() as db:
+        times = {row[0] for row in db.execute("SELECT time FROM records")}
+        reasons = [row[0] for row in db.execute("SELECT reason FROM frames")]
+    assert times == {datetime.fromtimestamp(1701339971, tz=UTC).isoformat()}
+    assert len(reasons) == 1 and "stored without a time were left out" in reasons[0]
+
+
 def test_a_bundle_without_keys_reads_frames_as_refused(tmp_path):
     store = CardStore(tmp_path)
     bundle = json.loads(json.dumps(BUNDLE))

@@ -1,6 +1,6 @@
 # Smart Parks Protect Go
 
-The companion of [Smart Parks Protect](https://smartparksorg.github.io/smartparks-protect/) for the place without a connection. A RangerEdge offload station collects the flash logs trackers offload to it over LP0 and writes them to an SD card; Protect reads such a card on its server. Protect Go reads the same card on a laptop in the field, with Protect's own decoding code, so the people who collected the card see the positions and the measurements before they are back where there is a connection. When there is one, Protect Go hands the untouched card files to Protect, which decodes them itself.
+The companion of [Smart Parks Protect](https://smartparksorg.github.io/smartparks-protect/) for the place without a connection. A RangerEdge offload station collects the flash logs trackers offload to it over LP0 and writes them to an SD card; a handheld ThinkNode M5 station keeps them and gives them as a file of the same kind. Protect reads such a card or file on its server. Protect Go reads the same card on a laptop in the field, with Protect's own decoding code, so the people who collected the card see the positions and the measurements before they are back where there is a connection. When there is one, Protect Go hands the untouched card files to Protect, which decodes them itself.
 
 Status: phase 0, the repository and its tooling (2026-10-17). Follow `PROJECT_PLAN.md` in the repository for what is being built and in which order.
 

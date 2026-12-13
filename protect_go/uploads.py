@@ -73,7 +73,7 @@ async def run_uploads(
                     item["id"],
                     "pending",
                     f"The project has no offload station with EUI {item['station_eui'] or '?'}; "
-                    "make the RangerEdge an offload station on Protect's Offload page, load the "
+                    "make the station an offload station on Protect's Offload page, load the "
                     "project again, then upload",
                 )
                 continue

@@ -32,6 +32,7 @@ from shared.station_files import (
     station_eui_from_name,
     unpack_card_zip,
 )
+from shared.timeutil import EARLIEST_RECORD_TIME
 from shared.trace import ApplicationError
 
 MEMBER_MAX_BYTES = 64 * 1024 * 1024
@@ -479,7 +480,16 @@ class CardStore:
             counts.refused += 1
             self._frame_row(db, base, status="refused", code=str(exc.code), reason=exc.message)
             return
-        frame_id = self._frame_row(db, base, status="decoded", code=None, reason=None)
+        # a record the device stored before it knew the time is left out, as Protect's decoder
+        # leaves it out with the same floor (decision D36, Protect's D481): at 1970 it stretched
+        # every chart and the tracker's span. The frame stays decoded and says how many.
+        without_time = records.drop_before(EARLIEST_RECORD_TIME)
+        reason = (
+            f"{without_time} records the device stored without a time were left out"
+            if without_time
+            else None
+        )
+        frame_id = self._frame_row(db, base, status="decoded", code=None, reason=reason)
         new = self._store_records(db, card_id, frame_id, tracker, records)
         counts.decoded += 1
         counts.trackers.add(tracker.id)
