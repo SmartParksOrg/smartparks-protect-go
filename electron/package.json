@@ -21,6 +21,9 @@
     "electron-builder": "^26.15.3",
     "typescript": "^6.0.3"
   },
+  "overrides": {
+    "tar": "^8.1.8"
+  },
   "build": {
     "appId": "org.smartparks.protect.go",
     "productName": "Protect Go",

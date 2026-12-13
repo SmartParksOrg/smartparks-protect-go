@@ -2,6 +2,12 @@
 
 All notable changes to Smart Parks Protect Go. The format follows Keep a Changelog; versions are git tags. Each entry names the Protect commit the release decodes with.
 
+## Unreleased
+
+### Changed
+
+- **The audit's last finding closed: `tar` 8.1.8 in the shell's build tools.** Every `tar` up to 8.0.1 carries high advisories (links that leave the folder an archive is unpacked in, among others), and electron-builder 26 asks for `tar` 7, so `npm audit fix` could not move it and CI's audit job stayed red on `main` since 2026-12-11. An `overrides` entry in `electron/package.json` now gives electron-builder and node-gyp `tar` 8, which they load as before; the lock file changes for `tar` alone. `tar` is a tool of the build and is not in the installed app. To be removed when electron-builder asks for `tar` 8 itself.
+
 ## v0.19.1, 2026-12-13
 
 The first release with what v0.19.0 holds: v0.19.0 was tagged the same day, but its macOS installer did not build, so it never went out.
