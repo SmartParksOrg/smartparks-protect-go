@@ -2,6 +2,12 @@
 
 All notable changes to Smart Parks Protect Go. The format follows Keep a Changelog; versions are git tags. Each entry names the Protect commit the release decodes with.
 
+## Unreleased
+
+### Fixed
+
+- **The macOS installer builds again.** GitHub no longer offers the `macos-14` runner the installers' workflow asked for ("The configuration 'macos-14-arm64-us-default' is not supported"), so the build of v0.19.0 stopped before its first step and the release stayed a draft. The workflow now builds on `macos-15`, Apple Silicon as before.
+
 ## v0.19.0, 2026-12-13
 
 ### Fixed

@@ -63,7 +63,7 @@ jobs:
             electron-builder-args: --win
           - label: macOS arm64
             os: macos
-            runs-on: macos-14
+            runs-on: macos-15
             artifact-glob: electron/dist-build/*.dmg
             artifact-files: electron/dist-build/*.dmg
             electron-builder-args: --mac --arm64
